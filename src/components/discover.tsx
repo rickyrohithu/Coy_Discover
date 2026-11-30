@@ -158,7 +158,7 @@ export function Discover({
         }
       />
 
-      <div className="flex min-h-0 flex-1 flex-col px-4 pb-2">
+      <div className="flex min-h-0 flex-1 flex-col px-4 pb-2 pt-2.5">
         <div className="relative min-h-0 flex-1">
           {isLoading ? <DeckSkeleton /> : null}
 
@@ -240,41 +240,44 @@ export function Discover({
         </div>
 
         {feed && feed.length > 0 ? (
-          <div className="mt-3 flex shrink-0 flex-col items-center gap-1.5">
+          <div className="mt-4 flex shrink-0 flex-col items-center gap-1.5 pb-1">
             <div className="flex items-center gap-6">
               <button
                 type="button"
                 aria-label="Pass"
                 onClick={() => topCardRef.current?.swipe("pass")}
-                className="group flex cursor-pointer flex-col items-center gap-2"
+                className="group flex cursor-pointer flex-col items-center gap-1"
               >
-                <span className="grid h-[56px] w-[56px] place-items-center rounded-full border-2 border-ink bg-white shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-100 group-hover:-translate-x-px group-hover:-translate-y-px group-hover:shadow-[4px_4px_0_var(--color-ink)] group-active:translate-x-[2px] group-active:translate-y-[2px] group-active:shadow-[1px_1px_0_var(--color-ink)]">
-                  <X size={24} strokeWidth={2.4} className="text-ink" aria-hidden="true" />
+                <span className="grid h-[52px] w-[52px] place-items-center rounded-full border-2 border-ink bg-white shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-100 group-hover:-translate-x-px group-hover:-translate-y-px group-hover:shadow-[4px_4px_0_var(--color-ink)] group-active:translate-x-[2px] group-active:translate-y-[2px] group-active:shadow-[1px_1px_0_var(--color-ink)]">
+                  <X size={23} strokeWidth={2.4} className="text-ink" aria-hidden="true" />
                 </span>
-                <span className="text-[11px] font-bold text-muted">Pass</span>
+                <span className="text-[10.5px] font-bold text-muted">Pass</span>
               </button>
 
               <button
                 type="button"
                 aria-label="Like"
                 onClick={() => topCardRef.current?.swipe("like")}
-                className="group flex cursor-pointer flex-col items-center gap-2"
+                className="group flex cursor-pointer flex-col items-center gap-1"
               >
-                <span className="grid h-[56px] w-[56px] place-items-center rounded-full border-2 border-ink bg-pink shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-100 group-hover:-translate-x-px group-hover:-translate-y-px group-hover:shadow-[4px_4px_0_var(--color-ink)] group-active:translate-x-[2px] group-active:translate-y-[2px] group-active:shadow-[1px_1px_0_var(--color-ink)]">
+                <span className="grid h-[52px] w-[52px] place-items-center rounded-full border-2 border-ink bg-pink shadow-[3px_3px_0_var(--color-ink)] transition-transform duration-100 group-hover:-translate-x-px group-hover:-translate-y-px group-hover:shadow-[4px_4px_0_var(--color-ink)] group-active:translate-x-[2px] group-active:translate-y-[2px] group-active:shadow-[1px_1px_0_var(--color-ink)]">
                   <Heart
-                    size={23}
+                    size={22}
                     strokeWidth={2.2}
                     fill="currentColor"
                     className="text-ink"
                     aria-hidden="true"
                   />
                 </span>
-                <span className="text-[11px] font-bold text-muted">Like</span>
+                <span className="text-[10.5px] font-bold text-muted">Like</span>
               </button>
             </div>
 
+            <p className="text-[11px] font-semibold text-muted sm:hidden">
+              Swipe or tap &middot; right to like, left to pass
+            </p>
             <p className="hidden text-[11px] font-semibold text-muted sm:block">
-              Drag the card, or use ← →
+              Drag the card, or use &larr; &rarr;
             </p>
           </div>
         ) : null}

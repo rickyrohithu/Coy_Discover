@@ -62,8 +62,8 @@ export function SwipeCard({ profile, active, index, onSwipe, ref }: SwipeCardPro
         willChange: "transform",
       }}
       animate={{
-        scale: active ? 1 : 1 - index * 0.045,
-        y: active ? 0 : index * 13,
+        scale: active ? 1 : 1 - index * 0.04,
+        y: active ? 0 : -index * 7,
       }}
       transition={{ type: "spring", stiffness: 320, damping: 30 }}
       drag={active && !reduceMotion ? "x" : false}
@@ -73,11 +73,11 @@ export function SwipeCard({ profile, active, index, onSwipe, ref }: SwipeCardPro
       onDragEnd={(_, info) => {
         if (!active || busy.current) return;
 
-        if (info.offset.x > 110 || info.velocity.x > 700) {
+        if (info.offset.x > 100 || info.velocity.x > 500) {
           swipe("like");
           return;
         }
-        if (info.offset.x < -110 || info.velocity.x < -700) {
+        if (info.offset.x < -100 || info.velocity.x < -500) {
           swipe("pass");
           return;
         }
