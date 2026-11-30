@@ -3,6 +3,11 @@
 A mobile-first, swipe-based **Discover** tab built as a standalone app for the Coy SDE intern assignment. The visual language follows Coy's real product: Bricolage Grotesque, candy pink, lavender surfaces, chunky 2px borders and hard offset shadows.
 
 <p align="center">
+  <img src="docs/screenshots/mobile.jpg" width="31%" alt="Discover on a 390px mobile viewport" />
+  <img src="docs/screenshots/desktop.jpg" width="60%" alt="Discover on a 1280px desktop viewport" />
+</p>
+
+<p align="center">
   <img src="docs/screenshots/discover.jpg" width="31%" alt="Discover swipe deck" />
   <img src="docs/screenshots/match.jpg" width="31%" alt="It's a match screen" />
   <img src="docs/screenshots/matches.jpg" width="31%" alt="Mutual matches list" />
