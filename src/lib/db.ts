@@ -1,5 +1,6 @@
-import Database from "better-sqlite3";
+ import Database from "better-sqlite3";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { SEED_PROFILES, SEED_VERSION } from "./seed-data";
 import type {
@@ -32,7 +33,10 @@ type SwipeRow = {
 };
 
 const DB_PATH =
-  process.env.COY_DB_PATH ?? path.join(process.cwd(), "data", "coy.db");
+  process.env.COY_DB_PATH ??
+  (process.env.VERCEL
+    ? path.join(os.tmpdir(), "coy.db")
+    : path.join(process.cwd(), "data", "coy.db"));
 const DB_DIR = path.dirname(DB_PATH);
 
 /** Columns that are safe to expose. Never add `liked_user` here. */
