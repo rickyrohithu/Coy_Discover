@@ -1,53 +1,36 @@
-# Part A — Two features Coy should build
+# Part A: Two Core Feature Suggestions
 
-> Grounded in Coy's current model: no profiles, no photos, no strangers; you add
-> someone you already know by phone/email; they get one anonymous heads-up; you
-> only learn who it was if they add you back; adding is final; no counts. Coy
-> already ships anonymous notes, post-match chat and a WhatsApp hand-off, so the
-> two ideas below deliberately do **not** repeat those.
+## Feature 1: Notify Crushes via Instagram DM from Coy's Official Account
 
-## 1. Date check-in — a safety companion for the first meet
+### What it is
+Coy currently lets a user add a crush using a phone number and also provides an option to enter the crush's Instagram ID. However, the Instagram ID is only stored. No action is taken through Instagram, so a crush added with only an Instagram ID is never actually notified.
 
-Let two matched people plan a meet inside Coy, then offer an opt-in check-in:
-share the date, time and public place with one trusted contact, get a reminder
-when the date should be over, and trigger a one-tap alert (with last-known
-location) if the check-in is missed.
+I propose using that ID to reach the person directly. When a user adds a crush's Instagram ID, the official Coy Instagram account sends that person a DM: *"Someone you know has added you as a crush on the Coy App. Log in to your account to find out if it's mutual at getcoy.com."* The message never reveals who added them. If the recipient signs up and adds the sender back, it becomes a match, exactly as it does today.
 
-**Why Coy needs it**
+### Why it is needed
+- **Phone numbers are hard to get.** Most crushes happen in a college, gym, or office setting, and getting someone's number usually means asking them directly, which defeats the purpose of a private, no-risk product. I have had many college crushes whose numbers I could never find, but whose Instagram handles were easy to find. Without a notification, an Instagram-only crush goes nowhere.
+- **It makes an existing field useful.** Users already enter Instagram IDs, so this closes the gap between collecting the data and acting on it. It needs no new input from the user.
+- **It is more comfortable for users.** Some people, especially women, may not feel comfortable receiving a notification tied to their phone number. An Instagram handle is something people already share publicly, so a DM feels lower-stakes.
+- **It gives Coy a built-in growth channel.** Every added crush becomes a possible new user, reached through a platform where the target audience already spends its time, without paid ads.
+- **It is more engaging.** A *"someone has a crush on you"* DM from an official account is intriguing and shareable, and it fits the "try to guess who" mechanic.
 
-- **Safety is the reason people stall after a match.** Coy's whole promise is
-  that you only ever meet someone who already knows you. That lowers the
-  stranger-risk but not the "am I safe alone with this person" risk — and for
-  women that is the single biggest reason a match never becomes a date.
-- **It is the missing step in the funnel.** Coy currently stops at "here's how
-  to reach each other". Every product metric that matters (matches → dates →
-  retention) depends on that hand-off actually happening. A check-in gives
-  people the confidence to make it.
-- **It is privacy-native, not privacy-eroding.** Nothing is shared with the
-  match, the trusted contact is chosen by the user, location is only sent on an
-  explicit alert, and the whole flow is opt-in per date.
-- **It is cheap to ship.** A timer, a saved contact and a share link. No native
-  app work, no new social graph, no profiles.
+### Considerations for implementation
+Meta's messaging policies restrict unsolicited DMs from business accounts, so the rollout needs to be checked against the Instagram Messaging API rules. The DM should be rate-limited, and recipients should be able to opt out of further messages.
 
-## 2. Gift a crush slot — turn the paywall into a growth loop
+---
 
-Let a user buy a crush slot **for someone else**. The recipient gets one extra
-slot, credited with a short note, and can use it immediately.
+## Feature 2: Personality and Compatibility-Based Matching with a Freemium Model
 
-**Why Coy needs it**
+### What it is
+Most dating apps rely on swipes, which reduce a decision to how photogenic someone is or how aesthetic their pictures are. I propose a compatibility-first discovery mode. During onboarding, each user fills in a structured profile:
+- **About me:** age, profession, career goals, life goals, introvert or extrovert, hobbies and interests.
+- **What I'm looking for:** the same attributes, describing the kind of partner they want and their expectations.
+- **Relationship intent:** serious dating or casual dating.
 
-- **The 3-free-crush wall is the sharpest drop-off in the product.** A user who
-  hits it has two options: pay, or leave. Gifting adds a third: a friend who
-  already uses Coy can pull them back in with a slot, which is a much warmer
-  re-entry than a discount banner.
-- **It creates a loop instead of a one-off purchase.** Every gifted slot puts a
-  new person one step deeper into the product, and the giver has a reason to
-  open Coy again. Referral already exists ("invite 3 friends for a slot"), but it
-  rewards the inviter with a slot they may not need; gifting lets the payer
-  choose who benefits, which is far more likely to be used.
-- **It is privacy-neutral.** No new data is exposed: a slot is just a credit,
-  the note is a gift message rather than a crush, and it reveals nothing about
-  who has added whom.
-- **It monetises the existing emotional moment.** "I want my friend to find out
-  if their crush likes them back" is an easy, generous purchase — and it is
-  priced at the same ₹49–199 band Coy already sells in.
+The app then calculates a compatibility score from how well each profile fits the other's stated preferences, and shows each user the best-matching profiles first. For example, women are shown compatible male profiles and men are shown compatible female profiles.
+
+### Why it is needed
+- **It serves an underserved need.** Many people give as much weight to personality, values, and life goals as to looks. Photo-only swiping gives them no way to filter for that.
+- **It makes better matches.** Matching on intent (serious vs. casual), goals, and lifestyle reduces mismatched expectations, so matches are more likely to turn into real conversations.
+- **It differentiates Coy.** Coy already stands out with its privacy-first, mutual-interest model. Compatibility-based suggestions add a second reason to choose it over generic swipe apps.
+- **It creates a clear revenue path.** A freemium model works naturally here. The experience is fully free for women, while free male accounts see a limited number of recommended profiles. Subscribing unlocks more profiles. The more useful the recommendations are, the more men want to see, which drives subscriptions.
