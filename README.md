@@ -18,6 +18,29 @@ A mobile-first, swipe-based **Discover** tab built as a standalone app for the C
 - **Home tab** — intentionally a placeholder, per the brief.
 - **Empty, loading, error and reset states** — including a demo-only “Start over” button after the deck runs out.
 
+## Brief checklist
+
+Part B, requirement by requirement:
+
+| Requirement (from the PDF) | Where it lives |
+| --- | --- |
+| Standalone app, public repo | This repo, Next.js 16 + SQLite |
+| Tab bar, blank Home tab | `home.tsx` — deliberately a placeholder |
+| 30+ profiles with name, age, photo, bio, city/college, interests | `seed-data.ts` — 32 profiles |
+| Some seeded profiles already liked the user | 12 of 32 (`likedUser: true`) |
+| One card at a time, drag on mobile, buttons on desktop | `discover.tsx`, `swipe-card.tsx` |
+| Smooth animations + clear feedback | Motion drag + LIKE/NOPE stamps |
+| Swiped profile never appears again | SQL exclusion in `getFeed()`, plus a test |
+| Clear empty state | “That’s everyone for now” with a reset CTA |
+| Match only on mutual likes | `direction = 'like' AND liked_user = 1` |
+| “It’s a match!” screen | `match-modal.tsx` |
+| Matches view of mutual matches | `matches.tsx` |
+| Never reveal who liked you unless mutual | `liked_user` never selected; no admirers endpoint |
+| `GET /feed`, `POST /swipe`, `GET /matches` | `/feed`, `/swipe`, `/matches` (rewritten from `/api/*`) |
+| Swipes and matches persist across reloads | SQLite on disk |
+
+Part A (the two feature suggestions) is in [PRODUCT_NOTES.md](PRODUCT_NOTES.md).
+
 ## Run it
 
 Requires Node.js 20+.
@@ -63,12 +86,17 @@ All responses are `application/json` and sent with `Cache-Control: no-store`.
 
 | Method | Route | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/feed` | Profiles the user has not swiped on |
-| `POST` | `/api/swipe` | Record `{ profileId, direction }`, return the match state |
-| `GET` | `/api/matches` | The user's mutual matches only |
+| `GET` | `/feed` (also `/api/feed`) | Profiles the user has not swiped on |
+| `POST` | `/swipe` (also `/api/swipe`) | Record `{ profileId, direction }`, return the match state |
+| `GET` | `/matches` (also `/api/matches`) | The user's mutual matches only |
 | `POST` | `/api/reset` | Demo-only: clears all swipes and matches |
 
-`GET /api/feed`
+The brief names the endpoints `GET /feed`, `POST /swipe` and `GET /matches`.
+The handlers live in the idiomatic Next.js `/api/*` location, and `next.config.ts`
+rewrites the brief's exact paths onto them, so **both spellings work** — no
+trailing `/api` prefix needed to match the spec.
+
+`GET /feed`
 
 ```json
 {
@@ -196,5 +224,3 @@ public/profiles/         32 local placeholder portraits
 - **SQLite is local-first.** It is perfect for this assignment. On a serverless host with an ephemeral filesystem the database would reset or fail to write; the `db.ts` module is isolated so it could be swapped for Postgres/Turso.
 - **`POST /api/reset` is for demos only.** It deletes swipes, and therefore matches, so the deck can be shown again.
 - **Home is deliberately empty** (with a short explanation and a link to Discover) rather than a second feature, per the brief.
-
-Part A (two product feature suggestions) is in [PRODUCT_NOTES.md](PRODUCT_NOTES.md).
